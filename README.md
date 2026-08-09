@@ -2,13 +2,7 @@
 
 > Detect fake government schemes, fraudulent job postings, and phishing URLs using NLP and Machine Learning.
 
-## Team
-| Role | Responsibility |
-|------|---------------|
-| Team Leader / ML Specialist | ML models, preprocessing, notebooks |
-| Backend Developer | Flask API, database, model integration |
-| Frontend Developer | Web UI, HTML/CSS/JS |
-| Data Engineer | Datasets, cleaning, SMOTE balancing |
+|
 
 ## Tech Stack
 - **ML/AI:** scikit-learn, XGBoost, BERT (HuggingFace), TensorFlow
