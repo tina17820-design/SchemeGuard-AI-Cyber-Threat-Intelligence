@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchemeGuard | Fake Content Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h1>SchemeGuard</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="/"><span>🔍</span> Detection Studio</a></li>
+                <li><a href="/schemes"><span>🏛️</span> Scheme Verification</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2>AI-Powered Threat Detection</h2>
+                <p>Protect yourself from scams, fake jobs, and malicious links.</p>
+            </header>
+
+            <section class="detector-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="job">Job Posting</button>
+                    <button class="tab-btn" data-tab="url">URL Check</button>
+                    <button class="tab-btn" data-tab="message">SMS/Email</button>
+                </div>
+
+                <div class="tab-content-wrapper">
+                    <!-- Job Form -->
+                    <div class="tab-content active" id="job-tab">
+                        <textarea id="job-input" placeholder="Paste the job description or suspicious text here..."></textarea>
+                    </div>
+                    
+                    <!-- URL Form -->
+                    <div class="tab-content" id="url-tab">
+                        <input type="text" id="url-input" class="text-input" placeholder="https://example.com/suspicious-link">
+                    </div>
+                    
+                    <!-- Message Form -->
+                    <div class="tab-content" id="message-tab">
+                        <textarea id="message-input" placeholder="Paste the SMS or Email content here..."></textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button id="analyze-btn" class="primary-btn">
+                            <span class="btn-text">Analyze Content</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-container" class="results-container hidden">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3 id="result-status" class="status-label">Analyzing...</h3>
+                            <div class="confidence-badge">
+                                <span id="result-confidence">--</span>% Confidence
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="confidence-fill" class="progress-fill"></div>
+                        </div>
+                        <p id="result-message" class="result-message"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

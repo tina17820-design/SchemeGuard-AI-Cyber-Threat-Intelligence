@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verified Schemes — SchemeGuard</title>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+  <style>
+    .schemes-hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+    .schemes-hero h1 {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .schemes-hero p { color: var(--text-2); font-weight: 300; max-width: 480px; }
+
+    .schemes-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search-wrap input {
+      padding-left: 36px;
+      background: var(--bg-2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .scheme-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      padding-bottom: 60px;
+    }
+
+    .scheme-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .scheme-card:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+
+    .scheme-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .scheme-category {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--bg-3);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .scheme-link {
+      color: var(--text-3);
+      text-decoration: none;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+
+    .scheme-link:hover { color: var(--text); }
+
+    .scheme-name {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .scheme-ministry {
+      font-size: 12px;
+      color: var(--text-3);
+      font-family: var(--mono);
+      margin-bottom: 10px;
+    }
+
+    .scheme-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">SG</div>
+    <span class="nav-logo-text">SchemeGuard</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Detect</a></li>
+    <li><a href="schemes.html" class="active">Schemes</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-label">Checking...</span>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="container-wide">
+
+    <section class="schemes-hero">
+      <div class="hero-tag">Government Database</div>
+      <h1>Verified Schemes</h1>
+      <p>A searchable directory of authentic Indian government schemes. Cross-reference before trusting any scheme you receive.</p>
+    </section>
+
+    <div class="schemes-controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="scheme-search"
+          placeholder="Search by name, ministry, category..."
+          oninput="loadSchemes(this.value)"/>
+      </div>
+      <span class="scheme-count" id="scheme-count">Loading...</span>
+    </div>
+
+    <div class="schemes-grid" id="schemes-grid">
+      <p style="color:var(--text-3);font-family:var(--mono);font-size:12px;">Loading schemes...</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>SchemeGuard — Third Year Project, Computer Engineering</p>
+  <p><a href="index.html">Detect</a> · <a href="about.html">How it works</a></p>
+</footer>
+
+<script src="../static/js/main.js"></script>
+<script src="../static/js/api.js"></script>
+<script>
+  // Load schemes on page load
+  loadSchemes();
+</script>
+</body>
+</html>

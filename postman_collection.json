@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "SchemeGuard MERN API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "register"]},
+            "body": {"mode": "raw", "raw": "{\"name\": \"Test User\", \"email\": \"test@example.com\", \"password\": \"password123\"}"}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "login"]},
+            "body": {"mode": "raw", "raw": "{\"email\": \"test@example.com\", \"password\": \"password123\"}"}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Detection",
+      "item": [
+        {
+          "name": "Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE"}],
+            "url": {"raw": "http://localhost:5000/api/detection/analyze", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "detection", "analyze"]},
+            "body": {"mode": "raw", "raw": "{\"input\": \"Win free money now!\", \"type\": \"message\"}"}
+          }
+        }
+      ]
+    }
+  ]
+}

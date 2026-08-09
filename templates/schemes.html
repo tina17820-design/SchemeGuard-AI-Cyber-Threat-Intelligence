@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheme Verification | SchemeGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <h1>SchemeGuard</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/"><span>🔍</span> Detection Studio</a></li>
+        <li class="active"><a href="/schemes"><span>🏛️</span> Scheme Verification</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2>Government Scheme Verification</h2>
+        <p>Search our official database to verify the authenticity of a government scheme.</p>
+      </header>
+
+      <section class="scheme-section">
+        <div class="search-container">
+          <div class="search-box">
+            <span class="search-icon">🔎</span>
+            <input type="text" id="scheme-search" placeholder="Type scheme name (e.g. PM Kisan, Ayushman Bharat...)"
+              autocomplete="off">
+          </div>
+          <ul id="autocomplete-results" class="autocomplete-dropdown hidden"></ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Why Verify Schemes?</h3>
+          <p>Scammers often create fake websites mimicking official government schemes to steal personal data and money.
+            Always ensure you are applying through official <strong>.gov.in</strong> or <strong>.nic.in</strong>
+            portals.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/schemes.js"></script>
+</body>
+
+</html>

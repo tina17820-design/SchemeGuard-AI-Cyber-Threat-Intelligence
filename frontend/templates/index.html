@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SchemeGuard — Fake Scheme & Job Detector</title>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+  <link rel="stylesheet" href="../static/css/results.css"/>
+</head>
+<script src="script.js"></script>
+<body>
+
+<!-- ── Navbar ───────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">SG</div>
+    <span class="nav-logo-text">SchemeGuard</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Detect</a></li>
+    <li><a href="schemes.html">Schemes</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-label">Checking...</span>
+  </div>
+</nav>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<main class="page">
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">AI-Powered Detection</div>
+      <h1>Verify before<br/><span>you trust.</span></h1>
+      <p>Detect fake government schemes, fraudulent job postings, and phishing URLs using machine learning and NLP.</p>
+    </section>
+
+    <!-- Tabs -->
+    <section class="tabs-wrapper">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="tab-job">
+          <span class="tab-icon">💼</span> Job Posting
+        </button>
+        <button class="tab-btn" data-tab="tab-url">
+          <span class="tab-icon">🔗</span> URL / Link
+        </button>
+        <button class="tab-btn" data-tab="tab-message">
+          <span class="tab-icon">💬</span> Message
+        </button>
+      </div>
+
+      <!-- Tab 1: Job -->
+      <div class="tab-panel active" id="tab-job">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="job-title">Job Title</label>
+            <input id="job-title" type="text" placeholder="e.g. Work From Home Data Entry"/>
+          </div>
+          <div class="form-group">
+            <label for="job-company">Company Name</label>
+            <input id="job-company" type="text" placeholder="e.g. ABC Pvt Ltd"/>
+          </div>
+          <div class="form-group">
+            <label for="job-salary">Salary Range</label>
+            <input id="job-salary" type="text" placeholder="e.g. 50,000/month or 6-10 LPA"/>
+          </div>
+          <div class="form-group full">
+            <label for="job-description">Job Description</label>
+            <textarea id="job-description" placeholder="Paste the full job description here..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="job-submit-btn" onclick="checkJob()">
+          Analyse Job →
+        </button>
+        <div class="loading-bar" id="job-loading"></div>
+        <div class="error-card" id="job-error"></div>
+        <div class="result-card" id="job-result"></div>
+      </div>
+
+      <!-- Tab 2: URL -->
+      <div class="tab-panel" id="tab-url">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="url-input">URL or Link</label>
+            <input id="url-input" type="text" placeholder="Paste the full URL here — e.g. http://pmkisan-free.tk/apply"/>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="url-submit-btn" onclick="checkURL()">
+          Analyse URL →
+        </button>
+        <div class="loading-bar" id="url-loading"></div>
+        <div class="error-card" id="url-error"></div>
+        <div class="result-card" id="url-result"></div>
+      </div>
+
+      <!-- Tab 3: Message -->
+      <div class="tab-panel" id="tab-message">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="message-input">SMS / WhatsApp Message</label>
+            <textarea id="message-input" style="min-height:160px"
+              placeholder="Paste the suspicious message here — SMS, WhatsApp, email text, etc."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="msg-submit-btn" onclick="checkMessage()">
+          Analyse Message →
+        </button>
+        <div class="loading-bar" id="msg-loading"></div>
+        <div class="error-card" id="msg-error"></div>
+        <div class="result-card" id="msg-result"></div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer>
+  <p>SchemeGuard — Third Year Project, Computer Engineering</p>
+  <p><a href="schemes.html">Verified Schemes</a> · <a href="about.html">How it works</a></p>
+</footer>
+
+<script src="../static/js/main.js"></script>
+<script src="../static/js/api.js"></script>
+<script src="../static/js/results.js"></script>
+</body>
+</html>
